@@ -1,0 +1,7 @@
+Third-party components bundled by the Windows build workflow:
+
+- Android SDK Platform-Tools (ADB): Google.
+- scrcpy v5.0.1 and its bundled runtime dependencies: Genymobile and respective upstream authors.
+
+Before public distribution, retrieve and include the exact license and notice files
+from the downloaded upstream archives. Do not remove or alter upstream copyright notices.
