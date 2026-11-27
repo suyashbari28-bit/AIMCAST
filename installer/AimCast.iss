@@ -28,7 +28,7 @@ Source: "..\dist\AimCast\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdi
 
 [Icons]
 Name: "{group}\Aim Cast"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\AimCast.exe"
-Name: "{autodesktop}\Aim Cast"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\assets\AimCast.ico"; Tasks: desktopicon
+Name: "{autodesktop}\Aim Cast"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch Aim Cast"; Flags: nowait postinstall skipifsilent
