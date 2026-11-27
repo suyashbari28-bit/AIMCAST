@@ -1,4 +1,4 @@
-name: Build Aim Cast Windows Installer
+name: Build Aim Cast Windows Installer # branded icon build
 
 on:
   workflow_dispatch:
