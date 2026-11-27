@@ -1,4 +1,4 @@
-name: Build Aim Cast Windows Installer # build with embedded exe icon
+name: Build Aim Cast Windows Installer # rebuild shortcuts using embedded exe icon
 
 on:
   workflow_dispatch:
