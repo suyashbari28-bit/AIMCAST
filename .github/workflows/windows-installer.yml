@@ -55,7 +55,7 @@ jobs:
       - name: Build Aim Cast executable
         shell: pwsh
         run: |
-          python -m PyInstaller --noconfirm --clean --windowed --onedir --name AimCast --collect-all PySide6 --add-data "runtime;runtime" main.py
+          python -m PyInstaller --noconfirm --clean --windowed --onedir --name AimCast --collect-all PySide6 --add-data "runtime;runtime" --add-data "assets;assets" --icon "assets/AimCast.ico" main.py
           if (!(Test-Path dist\AimCast\AimCast.exe)) { throw "AimCast.exe was not created." }
 
       - name: Install Inno Setup
