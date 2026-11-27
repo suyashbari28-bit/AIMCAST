@@ -16,6 +16,7 @@ OutputBaseFilename=AimCast_Setup_v1.0.0
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=..\\assets\\AimCast.ico
 ArchitecturesInstallIn64BitMode=x64
 PrivilegesRequired=admin
 DisableProgramGroupPage=yes
