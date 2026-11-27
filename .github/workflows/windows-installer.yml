@@ -9,7 +9,7 @@ on:
       - "v1.0.0"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
@@ -76,3 +76,19 @@ jobs:
           path: release/AimCast_Setup_v1.0.0.exe
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Aim Cast v1.0.0
+          body: |
+            Aim Cast v1.0.0 — Windows installer for testing.
+
+            Download AimCast_Setup_v1.0.0.exe from the Assets section below.
+            This is a testing build; please report installation or connection issues.
+          files: release/AimCast_Setup_v1.0.0.exe
+          draft: false
+          prerelease: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
