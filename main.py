@@ -9,12 +9,16 @@ from pathlib import Path
 from datetime import timedelta
 
 from PySide6.QtCore import Qt, QTimer, QSettings, QEvent
-from PySide6.QtGui import QFont, QPainter, QColor, QRadialGradient, QPixmap
+from PySide6.QtGui import QFont, QPainter, QColor, QRadialGradient, QPixmap, QIcon
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QFrame, QGridLayout, QHBoxLayout, QFileDialog, QDialog,
     QLabel, QMainWindow, QMessageBox, QPushButton, QSlider,
     QVBoxLayout, QWidget, QCheckBox, QLineEdit, QScrollArea, QSizePolicy
 )
+
+
+APP_BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+APP_ICON_PATH = APP_BASE_DIR / "assets" / "AimCast.ico"
 
 
 
@@ -1197,6 +1201,8 @@ class AimCast(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Aim Cast | v1.0.0")
+        if APP_ICON_PATH.is_file():
+            self.setWindowIcon(QIcon(str(APP_ICON_PATH)))
         self.resize(1280, 900)
         self.setMinimumSize(900, 650)
 
@@ -2887,6 +2893,8 @@ class AimCast(QMainWindow):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    if APP_ICON_PATH.is_file():
+        app.setWindowIcon(QIcon(str(APP_ICON_PATH)))
     window = AimCast()
     window.show()
     sys.exit(app.exec())
