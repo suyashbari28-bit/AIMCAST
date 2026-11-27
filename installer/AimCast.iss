@@ -10,12 +10,13 @@ AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\Aim Cast
 DefaultGroupName=Aim Cast
-UninstallDisplayIcon={app}\{#MyAppExeName}
+UninstallDisplayIcon={app}\assets\AimCast.ico
 OutputDir=..\release
 OutputBaseFilename=AimCast_Setup_v1.0.0
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=..\assets\AimCast.ico
 ArchitecturesInstallIn64BitMode=x64
 PrivilegesRequired=admin
 DisableProgramGroupPage=yes
@@ -27,8 +28,8 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 Source: "..\dist\AimCast\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\Aim Cast"; Filename: "{app}\{#MyAppExeName}"
-Name: "{autodesktop}\Aim Cast"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{group}\Aim Cast"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\assets\AimCast.ico"
+Name: "{autodesktop}\Aim Cast"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\assets\AimCast.ico"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch Aim Cast"; Flags: nowait postinstall skipifsilent
