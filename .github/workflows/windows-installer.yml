@@ -3,6 +3,8 @@ name: Build Aim Cast Windows Installer
 on:
   workflow_dispatch:
   push:
+    branches:
+      - "main"
     tags:
       - "v1.0.0"
 
@@ -37,6 +39,8 @@ jobs:
           $ErrorActionPreference = "Stop"
           $url = "https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-win64-v5.0.1.zip"
           Invoke-WebRequest $url -OutFile "$env:RUNNER_TEMP\scrcpy.zip"
+          $actualHash = (Get-FileHash "$env:RUNNER_TEMP\scrcpy.zip" -Algorithm SHA256).Hash.ToLower()
+          if ($actualHash -ne "b12a2c4ee8be317422451fc7dcf8ee20a71b5ea7ef9ad73ddd825a25316227a5") { throw "scrcpy archive SHA-256 verification failed." }
           Expand-Archive "$env:RUNNER_TEMP\scrcpy.zip" -DestinationPath "$env:RUNNER_TEMP\scrcpy" -Force
           $root = Get-ChildItem "$env:RUNNER_TEMP\scrcpy" -Directory | Select-Object -First 1
           New-Item -ItemType Directory -Force runtime\scrcpy | Out-Null
