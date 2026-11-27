@@ -1,4 +1,4 @@
-name: Build Aim Cast Windows Installer # branded icon build
+name: Build Aim Cast Windows Installer # branded icon build - retry
 
 on:
   workflow_dispatch:
