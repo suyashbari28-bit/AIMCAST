@@ -1833,7 +1833,7 @@ class AimCast(QMainWindow):
             self,
             "About Aim Cast",
             "<h2 style='color:#00c48c'>AIM CAST</h2>"
-            "<b>Version 0.15.1</b><br><br>"
+            "<b>Version 1.0.0</b><br><br>"
             "Android mirroring and recording control centre for Windows.<br>"
             "Aim Cast controls scrcpy in a separate window so it can be captured independently in OBS.<br><br>"
             "Includes USB/Wi-Fi connection, automatic reconnection, stream and encoder settings, "
